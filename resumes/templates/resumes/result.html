@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Resume Analysis Result{% endblock %}
+
+{% block header_action %}
+<a href="{% url 'upload-resume' %}" class="text-primary font-semibold">
+  Analyze Another Resume
+</a>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.circular-progress {
+  background:
+    radial-gradient(closest-side, #102222 79%, transparent 80%),
+    conic-gradient(#098181 {{ resume.score }}%, #326767 0);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- 🔴 YOUR ORIGINAL RESULT.HTML CONTENT (UNCHANGED) -->
+
+<header class="px-10 py-6 border-b border-white/10 flex justify-between">
+  <h2 class="text-lg font-bold">AI Resume Analyzer</h2>
+</header>
+
+<main class="max-w-[1200px] mx-auto px-10 py-16">
+
+<div class="mb-16">
+  <p class="text-primary text-sm font-bold tracking-widest uppercase mb-2">
+    Skill Gap Analysis
+  </p>
+  <h1 class="text-5xl font-black">Analysis Result</h1>
+  <p class="text-white/60 text-lg mt-2">
+    Experience: {{ resume.experience_years }} years
+  </p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+
+<!-- SCORE PANEL -->
+<div class="lg:col-span-4">
+  <div class="bg-surface-dark/30 border border-white/10 rounded-2xl p-10 flex flex-col items-center sticky top-32">
+    <h3 class="text-white/60 tracking-widest text-xs font-bold uppercase mb-8">
+      Match Score
+    </h3>
+
+    <div class="relative size-60 flex items-center justify-center">
+      <div class="circular-progress size-full rounded-full flex items-center justify-center">
+        <div class="bg-background-dark size-[88%] rounded-full flex items-center justify-center">
+          <span class="text-7xl font-black">
+            {{ resume.score }}<span class="text-primary text-4xl">%</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-8 text-center text-white/70">
+      AI-based compatibility score
+    </p>
+  </div>
+</div>
+
+<!-- MATCHED SKILLS -->
+<div class="lg:col-span-8 flex flex-col gap-10">
+
+<div class="bg-surface-dark/30 border border-white/10 rounded-2xl p-8">
+  <div class="flex justify-between mb-6">
+    <h2 class="text-xl font-bold flex items-center gap-2">
+      <span class="material-symbols-outlined text-match-green">verified</span>
+      Matched Skills
+    </h2>
+    <span class="text-xs uppercase tracking-widest text-white/40">
+      {{ resume.matched_skills|length }} Found
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for skill in resume.matched_skills %}
+    <div class="flex justify-between items-center p-4 bg-white/5 border border-white/10 rounded-xl">
+      <span class="font-medium">{{ skill }}</span>
+      <span class="text-match-green text-xs font-bold">MATCHED</span>
+    </div>
+    {% empty %}
+    <p class="text-white/50">No matched skills</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- MISSING SKILLS -->
+<div class="bg-surface-dark/30 border border-white/10 rounded-2xl p-8">
+  <div class="flex justify-between mb-6">
+    <h2 class="text-xl font-bold flex items-center gap-2">
+      <span class="material-symbols-outlined text-missing-coral">error_outline</span>
+      Missing Skills
+    </h2>
+    <span class="text-xs uppercase tracking-widest text-white/40">
+      {{ resume.missing_skills|length }} Gaps
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for skill in resume.missing_skills %}
+    <div class="p-5 bg-white/5 border border-white/10 rounded-xl">
+      <div class="flex justify-between mb-2">
+        <span class="font-semibold">{{ skill }}</span>
+        <span class="text-missing-coral text-xs font-bold">MISSING</span>
+      </div>
+      <p class="text-white/50 text-xs">
+        Recommended to improve job compatibility.
+      </p>
+    </div>
+    {% empty %}
+    <p class="text-match-green">No missing skills 🎉</p>
+    {% endfor %}
+  </div>
+</div>
+
+</div>
+</div>
+</main>
+
+{% endblock %}

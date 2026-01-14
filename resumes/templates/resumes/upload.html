@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Upload - Decoded AI{% endblock %}
+
+{% block content %}
+<main class="flex flex-col items-center justify-center px-4 max-w-4xl mx-auto w-full pb-20">
+
+<!-- TITLE -->
+<div class="text-center mb-12">
+    <h1 class="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">
+        Your Next Role, <span class="text-primary">Decoded.</span>
+    </h1>
+    <p class="text-slate-500 dark:text-slate-400 text-lg max-w-lg mx-auto">
+        AI-powered resume analysis against real job requirements.
+    </p>
+</div>
+
+<form method="POST" id="resumeForm" enctype="multipart/form-data" class="w-full space-y-6">
+    {% csrf_token %}
+
+    {% if error %}
+    <p class="text-red-500 text-center font-semibold">{{ error }}</p>
+    {% endif %}
+
+    <!-- FILE UPLOAD -->
+    <div class="relative group">
+        <div class="absolute -inset-0.5 bg-primary/20 rounded-2xl blur opacity-30"></div>
+        <div class="relative flex flex-col items-center justify-center gap-8 rounded-2xl border-2 border-dashed border-slate-300 dark:border-white/10 bg-white dark:bg-[#162a2a] px-6 py-20">
+
+            <div class="flex flex-col items-center gap-4">
+                <div class="size-16 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-3xl">upload_file</span>
+                </div>
+                <div class="text-center">
+                    <p class="text-xl font-bold">Upload Resume</p>
+                    <p class="text-sm text-slate-500">PDF only (Max 5MB)</p>
+                </div>
+            </div>
+
+            <input type="file" name="resume" accept=".pdf" required
+                class="block w-full max-w-xs text-sm text-slate-500
+                file:mr-4 file:py-2 file:px-4
+                file:rounded-lg file:border-0
+                file:bg-primary file:text-white
+                hover:file:bg-primary/90 cursor-pointer"/>
+        </div>
+    </div>
+
+    <!-- JOB DESCRIPTION -->
+    <div class="flex flex-col gap-2">
+        <label class="text-xs uppercase tracking-widest font-bold text-slate-400">
+            Job Description
+        </label>
+        <textarea name="job_description" required rows="6"
+            placeholder="Paste the job description here..."
+            class="w-full p-5 rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-[#162a2a] focus:ring-2 focus:ring-primary resize-none"></textarea>
+    </div>
+
+    <!-- SUBMIT -->
+    <button type="submit" id="submitBtn"
+        class="btn-glow w-full flex h-14 items-center justify-center rounded-xl bg-primary text-white text-base font-bold tracking-wide">
+        <span class="material-symbols-outlined mr-2">analytics</span>
+        Run Resume Analysis
+    </button>
+
+</form>
+
+<!-- Loader -->
+<div id="loader" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg flex flex-col items-center">
+        <p class="text-gray-700 font-semibold">Analyzing resume...</p>
+    </div>
+</div>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("resumeForm").addEventListener("submit", function () {
+    document.getElementById("loader").classList.remove("hidden");
+    document.getElementById("submitBtn").disabled = true;
+});
+</script>
+{% endblock %}
